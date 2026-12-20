@@ -1,0 +1,207 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { gsap, ScrollTrigger, reducedMotion } from '../lib/motion';
+import { stopScroll, startScroll, scrollTo } from '../lib/smooth';
+import { nav, contact } from '../data/site';
+
+/**
+ * Fixed navigation. Text colour adapts to the section underneath it
+ * (data-nav-theme), and collapses into a full-screen orange menu on mobile.
+ */
+export default function Nav() {
+  const [theme, setTheme] = useState('light');
+  const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef(null);
+  const menuRef = useRef(null);
+  const closingRef = useRef(false);
+
+  // Track which section sits under the header and adapt colours.
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      document.querySelectorAll('[data-nav-theme]').forEach((section) => {
+        ScrollTrigger.create({
+          trigger: section,
+          start: 'top 72px',
+          end: 'bottom 72px',
+          onToggle: (self) => {
+            if (self.isActive) setTheme(section.dataset.navTheme);
+          },
+        });
+      });
+    });
+    return () => ctx.revert();
+  }, []);
+
+  // Mobile menu entrance / scroll lock.
+  useLayoutEffect(() => {
+    if (!menuOpen) return;
+    stopScroll();
+    const ctx = gsap.context(() => {
+      if (reducedMotion()) return;
+      gsap.fromTo(
+        '.menu-panel',
+        { clipPath: 'inset(0 0 100% 0)' },
+        { clipPath: 'inset(0 0 0% 0)', duration: 0.7, ease: 'power4.inOut' }
+      );
+      gsap.from('.menu-link', {
+        yPercent: 120,
+        opacity: 0,
+        duration: 0.7,
+        stagger: 0.08,
+        ease: 'power4.out',
+        delay: 0.3,
+      });
+      gsap.from('.menu-foot', { opacity: 0, y: 16, duration: 0.5, delay: 0.6 });
+    }, menuRef);
+
+    const onKey = (e) => {
+      if (e.key === 'Escape') closeMenu();
+    };
+    window.addEventListener('keydown', onKey);
+
+    return () => {
+      ctx.revert();
+      window.removeEventListener('keydown', onKey);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [menuOpen]);
+
+  const closeMenu = (onDone) => {
+    if (closingRef.current) return;
+    closingRef.current = true;
+    const finish = () => {
+      setMenuOpen(false);
+      closingRef.current = false;
+      startScroll();
+      onDone?.();
+    };
+    if (reducedMotion() || !menuRef.current) {
+      finish();
+      return;
+    }
+    const tl = gsap.timeline({ onComplete: finish });
+    tl.to('.menu-link', { yPercent: -60, opacity: 0, duration: 0.35, stagger: 0.04, ease: 'power2.in' })
+      .to('.menu-panel', { clipPath: 'inset(0 0 100% 0)', duration: 0.55, ease: 'power4.inOut' }, 0.1);
+  };
+
+  const go = (e, href) => {
+    e.preventDefault();
+    if (menuOpen) closeMenu(() => scrollTo(href, -10));
+    else scrollTo(href, -10);
+  };
+
+  // If the viewport grows to desktop while the menu is open, release the lock.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onResize = () => {
+      if (window.innerWidth >= 768) {
+        setMenuOpen(false);
+        startScroll();
+      }
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [menuOpen]);
+
+  const light = theme === 'light' || menuOpen; // light text (dark / orange backgrounds)
+
+  return (
+    <>
+      <header
+        ref={headerRef}
+        className={`fixed inset-x-0 top-0 z-[70] transition-colors duration-500 ${
+          light ? 'text-white' : 'text-brand-ink'
+        }`}
+      >
+        <div className="mx-auto flex h-16 max-w-[1680px] items-center justify-between px-5 md:h-[76px] md:px-10">
+          <a
+            href="#home"
+            onClick={(e) => go(e, '#home')}
+            aria-label="ONE Agencies — home"
+            className="group flex items-start font-display text-xl font-black leading-none tracking-tight md:text-2xl"
+          >
+            ONE
+            <sup className="ml-0.5 text-[0.4em] font-bold transition-colors group-hover:text-brand-orange">
+              ®
+            </sup>
+          </a>
+
+          <nav aria-label="Primary" className="hidden items-center gap-10 md:flex">
+            {nav.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={(e) => go(e, item.href)}
+                className="link-underline relative text-[11px] font-semibold uppercase tracking-[0.28em] transition-colors hover:text-brand-orange"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+
+          <button
+            type="button"
+            className="relative z-[70] flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
+          >
+            <span
+              className={`block h-[2px] w-6 transition-all duration-300 ${
+                menuOpen
+                  ? 'translate-y-[4px] rotate-45 bg-white'
+                  : light
+                    ? 'bg-white'
+                    : 'bg-brand-ink'
+              }`}
+            />
+            <span
+              className={`block h-[2px] w-6 transition-all duration-300 ${
+                menuOpen
+                  ? '-translate-y-[4px] -rotate-45 bg-white'
+                  : light
+                    ? 'bg-white'
+                    : 'bg-brand-ink'
+              }`}
+            />
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile full-screen menu */}
+      {menuOpen && (
+        <div
+          ref={menuRef}
+          className="fixed inset-0 z-[60] md:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+        >
+          <div className="menu-panel absolute inset-0 flex flex-col justify-between bg-brand-orange px-6 pb-10 pt-24 text-white">
+            <nav aria-label="Mobile" className="flex flex-col gap-2">
+              {nav.map((item, i) => (
+                <div key={item.href} className="overflow-hidden">
+                  <a
+                    href={item.href}
+                    onClick={(e) => go(e, item.href)}
+                    className="menu-link block font-display text-[17vw] font-black uppercase leading-[0.95] tracking-tight"
+                  >
+                    {item.label}
+                    <span className="ml-3 align-super text-xs font-bold tracking-widest opacity-70">
+                      0{i + 1}
+                    </span>
+                  </a>
+                </div>
+              ))}
+            </nav>
+            <div className="menu-foot flex items-end justify-between text-[11px] uppercase tracking-[0.22em]">
+              <a href={`mailto:${contact.email}`} className="link-underline">
+                {contact.email}
+              </a>
+              <span>{contact.location}</span>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
