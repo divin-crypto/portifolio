@@ -1,7 +1,8 @@
+import { Link } from 'react-router-dom';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { gsap, reducedMotion } from '../lib/motion';
 import { team } from '../data/site';
-import { PaintEdge } from './Paint';
+import { SectionArc } from './Paint';
 import TeamProfile from './TeamProfile';
 
 const OFFSETS = ['', 'md:mt-28', 'md:mt-12'];
@@ -39,14 +40,15 @@ export default function Team() {
         });
       });
 
-      // The layered paint pour settles into place as the section arrives.
+      // The dome divider settles into place as the section arrives.
       gsap.fromTo(
-        '.team-paint',
-        { yPercent: 22 },
+        '.team-arc',
+        { scaleY: 0.62 },
         {
-          yPercent: 0,
+          scaleY: 1,
+          transformOrigin: 'top center',
           ease: 'none',
-          scrollTrigger: { trigger: '#team', start: 'top bottom', end: 'top 60%', scrub: 0.7 },
+          scrollTrigger: { trigger: '#team', start: 'top bottom', end: 'top 55%', scrub: 0.6 },
         }
       );
     }, rootRef);
@@ -70,23 +72,14 @@ export default function Team() {
       id="team"
       data-nav-theme="light"
       ref={rootRef}
-      className="relative bg-brand-ink pb-24 pt-28 text-white md:pb-36 md:pt-44"
+      className="relative bg-brand-espresso pb-24 pt-28 text-white md:pb-36 md:pt-44"
     >
-      {/* Layered paint pour sitting on the boundary with WHO WE ARE:
-          orange splashes up into the white section, charcoal cuts into the orange. */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 z-0 -translate-y-full"
-        aria-hidden="true"
-      >
-        <div className="team-paint">
-          <PaintEdge color="#FF6B00" variant="b" className="block h-16 w-full md:h-24" />
-          <PaintEdge
-            color="#0D0D0D"
-            variant="a"
-            className="-mt-10 block h-10 w-full md:-mt-[60px] md:h-[60px]"
-          />
-        </div>
-      </div>
+      {/* Dome: the cream page above curves smoothly into the dark team section */}
+      <SectionArc
+        prev="#F4EDE3"
+        next="#1F1510"
+        className="team-arc h-16 md:h-24"
+      />
 
       <div className="relative z-10 mx-auto max-w-[1680px] px-5 md:px-10">
         <header className="team-heading mb-14 md:mb-24">
@@ -168,13 +161,14 @@ export default function Team() {
             Small by design, senior by default — you work directly with the
             people who make the work.
           </p>
-          <a
-            href="#contact"
+          <Link
+            to="/contact"
+            data-cursor-label="Talk"
             className="group inline-flex items-center gap-3 border border-white/30 px-7 py-4 text-xs font-bold uppercase tracking-[0.24em] transition-colors duration-300 hover:border-brand-orange hover:bg-brand-orange hover:text-white"
           >
             Work with us
             <span className="transition-transform duration-300 group-hover:translate-x-1.5">→</span>
-          </a>
+          </Link>
         </div>
       </div>
 

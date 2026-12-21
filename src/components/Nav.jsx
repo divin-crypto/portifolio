@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { gsap, ScrollTrigger, reducedMotion } from '../lib/motion';
-import { stopScroll, startScroll, scrollTo } from '../lib/smooth';
+import { stopScroll, startScroll, scrollToTop } from '../lib/smooth';
 import { nav, contact } from '../data/site';
 
 /**
@@ -10,11 +11,12 @@ import { nav, contact } from '../data/site';
 export default function Nav() {
   const [theme, setTheme] = useState('light');
   const [menuOpen, setMenuOpen] = useState(false);
-  const headerRef = useRef(null);
+  const location = useLocation();
+  const navigate = useNavigate();
   const menuRef = useRef(null);
   const closingRef = useRef(false);
 
-  // Track which section sits under the header and adapt colours.
+  // Track which section sits under the header — re-created per route.
   useEffect(() => {
     const ctx = gsap.context(() => {
       document.querySelectorAll('[data-nav-theme]').forEach((section) => {
@@ -28,8 +30,14 @@ export default function Nav() {
         });
       });
     });
-    return () => ctx.revert();
-  }, []);
+    const first = document.querySelector('[data-nav-theme]');
+    setTheme(first?.dataset.navTheme || 'light');
+    const raf = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => {
+      cancelAnimationFrame(raf);
+      ctx.revert();
+    };
+  }, [location.key]);
 
   // Mobile menu entrance / scroll lock.
   useLayoutEffect(() => {
@@ -85,8 +93,13 @@ export default function Nav() {
 
   const go = (e, href) => {
     e.preventDefault();
-    if (menuOpen) closeMenu(() => scrollTo(href, -10));
-    else scrollTo(href, -10);
+    const current = window.location.hash.replace(/^#/, '') || '/';
+    const run = () => {
+      if (current === href) scrollToTop();
+      else navigate(href);
+    };
+    if (menuOpen) closeMenu(run);
+    else run();
   };
 
   // If the viewport grows to desktop while the menu is open, release the lock.
@@ -107,29 +120,31 @@ export default function Nav() {
   return (
     <>
       <header
-        ref={headerRef}
         className={`fixed inset-x-0 top-0 z-[70] transition-colors duration-500 ${
           light ? 'text-white' : 'text-brand-ink'
         }`}
       >
         <div className="mx-auto flex h-16 max-w-[1680px] items-center justify-between px-5 md:h-[76px] md:px-10">
-          <a
-            href="#home"
-            onClick={(e) => go(e, '#home')}
-            aria-label="ONE Agencies — home"
+          <Link
+            to="/"
+            onClick={(e) => go(e, '/')}
+            aria-label="ONE Studio — home"
             className="group flex items-start font-display text-xl font-black leading-none tracking-tight md:text-2xl"
           >
             ONE
             <sup className="ml-0.5 text-[0.4em] font-bold transition-colors group-hover:text-brand-orange">
               ®
             </sup>
-          </a>
+            <span className="ml-1.5 hidden font-editorial text-base font-normal italic leading-none opacity-80 sm:inline md:text-lg">
+              studio
+            </span>
+          </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-10 md:flex">
             {nav.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
+                href={`#${item.href}`}
                 onClick={(e) => go(e, item.href)}
                 className="link-underline relative text-[11px] font-semibold uppercase tracking-[0.28em] transition-colors hover:text-brand-orange"
               >
@@ -147,20 +162,12 @@ export default function Nav() {
           >
             <span
               className={`block h-[2px] w-6 transition-all duration-300 ${
-                menuOpen
-                  ? 'translate-y-[4px] rotate-45 bg-white'
-                  : light
-                    ? 'bg-white'
-                    : 'bg-brand-ink'
+                menuOpen ? 'translate-y-[4px] rotate-45 bg-white' : light ? 'bg-white' : 'bg-brand-ink'
               }`}
             />
             <span
               className={`block h-[2px] w-6 transition-all duration-300 ${
-                menuOpen
-                  ? '-translate-y-[4px] -rotate-45 bg-white'
-                  : light
-                    ? 'bg-white'
-                    : 'bg-brand-ink'
+                menuOpen ? '-translate-y-[4px] -rotate-45 bg-white' : light ? 'bg-white' : 'bg-brand-ink'
               }`}
             />
           </button>
@@ -181,7 +188,7 @@ export default function Nav() {
               {nav.map((item, i) => (
                 <div key={item.href} className="overflow-hidden">
                   <a
-                    href={item.href}
+                    href={`#${item.href}`}
                     onClick={(e) => go(e, item.href)}
                     className="menu-link block font-display text-[17vw] font-black uppercase leading-[0.95] tracking-tight"
                   >

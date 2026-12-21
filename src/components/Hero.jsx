@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react';
 import { gsap, canHover, reducedMotion } from '../lib/motion';
-import { PaintBlob, Feather } from './Paint';
+import { PaintBlob } from './Paint';
+import { SparkleArt } from './VectorArt';
 
 const LETTERS = ['O', 'N', 'E'];
 
@@ -19,7 +20,7 @@ export default function Hero({ ready }) {
       if (reducedMotion()) return;
       const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
       tl.from('.hero-letter .char', { yPercent: 120, duration: 1.1, stagger: 0.09 })
-        .from('.hero-agencies', { yPercent: 70, opacity: 0, duration: 0.9 }, '-=0.62')
+        .from('.hero-studio', { yPercent: 70, opacity: 0, duration: 0.9 }, '-=0.62')
         .from('.hero-splat', { scale: 0, opacity: 0, duration: 1.1, ease: 'elastic.out(1, 0.62)' }, '-=0.75')
         .from('.hero-meta > *', { y: 26, opacity: 0, duration: 0.7, stagger: 0.08 }, '-=0.7');
     }, rootRef);
@@ -93,15 +94,15 @@ export default function Hero({ ready }) {
         color="#FFFFFF"
         className="hero-splat pointer-events-none absolute -left-[4vw] bottom-[8vh] h-[16vw] w-[16vw] max-h-[200px] max-w-[200px] opacity-20"
       />
-      <Feather
+      <SparkleArt
         color="#FFFFFF"
-        className="hero-splat pointer-events-none absolute right-[14vw] top-[18vh] hidden h-24 w-8 rotate-12 opacity-70 lg:block"
+        className="hero-splat pointer-events-none absolute right-[14vw] top-[18vh] hidden h-14 w-14 rotate-12 opacity-90 lg:block"
       />
 
       <div className="relative z-10 px-4 pb-24 pt-28 md:pb-28 md:pt-32">
         <div ref={wordRef} className="mx-auto max-w-[1680px] will-change-transform">
           <h1
-            aria-label="ONE agencies"
+            aria-label="ONE studio"
             className="flex justify-center font-display font-black uppercase leading-[0.82] tracking-[-0.035em] text-white"
             style={{ fontStretch: '125%' }}
           >
@@ -132,7 +133,7 @@ export default function Hero({ ready }) {
             ))}
           </h1>
 
-          <div className="hero-agencies relative -mt-[1vw] flex items-center justify-center gap-4 md:-mt-[1.2vw]">
+          <div className="hero-studio relative -mt-[1vw] flex items-center justify-center gap-4 md:-mt-[1.2vw]">
             <svg viewBox="0 0 120 20" className="hidden h-4 w-28 sm:block" aria-hidden="true">
               <path
                 d="M4 13 C34 5, 70 17, 116 6"
@@ -143,7 +144,7 @@ export default function Hero({ ready }) {
               />
             </svg>
             <p className="font-editorial text-[clamp(2.4rem,8vw,7rem)] italic leading-none text-white">
-              agencies
+              studio
             </p>
             <svg viewBox="0 0 120 20" className="hidden h-4 w-28 sm:block" aria-hidden="true">
               <path
@@ -166,7 +167,7 @@ export default function Hero({ ready }) {
           </span>
           <span className="transition-colors group-hover:text-brand-ink">Scroll to explore</span>
         </a>
-        <span className="hidden md:block">Creative digital studio</span>
+        <span className="hidden md:block">Creative agency — no funny business</span>
         <span className="flex items-center gap-2">
           <span className="hidden sm:inline">Kigali — Worldwide</span>
           <span className="tabular-nums">(01)</span>

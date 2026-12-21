@@ -1,16 +1,15 @@
 import { useLayoutEffect, useRef } from 'react';
 import { gsap, reducedMotion } from '../lib/motion';
-import { about } from '../data/site';
-import { Feather } from './Paint';
-
-const ACCENT_LINE = about.lines.length - 1;
+import { about, projects } from '../data/site';
+import { SparkleArt } from './VectorArt';
 
 /**
- * WHO WE ARE — editorial statement revealed line by line on scroll,
- * with delicate feathers drifting alongside and orange paint details.
+ * WHO WE ARE — two26 "a bit about us" style: the statement lights up
+ * word by word as you scroll, so you read it at the pace of your scroll.
  */
 export default function About() {
   const rootRef = useRef(null);
+  const words = about.statement.split(' ');
 
   useLayoutEffect(() => {
     if (reducedMotion()) return;
@@ -23,13 +22,38 @@ export default function About() {
         scrollTrigger: { trigger: '.about-eyebrow', start: 'top 88%' },
       });
 
-      gsap.from('.line-inner', {
-        yPercent: 118,
-        duration: 1.05,
-        ease: 'power4.out',
-        stagger: 0.13,
-        scrollTrigger: { trigger: '.about-lines', start: 'top 78%' },
-      });
+      // Scroll-read: words brighten one after another with the scroll.
+      gsap.fromTo(
+        '.about-statement .word',
+        { opacity: 0.14 },
+        {
+          opacity: 1,
+          ease: 'none',
+          stagger: 0.35,
+          scrollTrigger: {
+            trigger: '.about-statement',
+            start: 'top 80%',
+            end: 'bottom 55%',
+            scrub: 0.4,
+          },
+        }
+      );
+
+      // Marker underline beneath the statement draws with the scroll.
+      gsap.fromTo(
+        '.about-underline path',
+        { strokeDashoffset: 600 },
+        {
+          strokeDashoffset: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.about-statement',
+            start: 'top 55%',
+            end: 'bottom 50%',
+            scrub: 0.5,
+          },
+        }
+      );
 
       gsap.from('.services li', {
         opacity: 0,
@@ -40,20 +64,20 @@ export default function About() {
         scrollTrigger: { trigger: '.services', start: 'top 88%' },
       });
 
-      // Feathers drift with the scroll — no free-running loops.
-      gsap.utils.toArray('.feather').forEach((f, i) => {
+      // Sparkles drift with the scroll — no free-running loops.
+      gsap.utils.toArray('.about-spark').forEach((f, i) => {
         gsap.fromTo(
           f,
-          { yPercent: -16 - i * 7, rotation: -10 + i * 5 },
+          { yPercent: -14 - i * 6, rotation: -10 + i * 6 },
           {
-            yPercent: 30 + i * 12,
+            yPercent: 26 + i * 10,
             rotation: 12 - i * 4,
             ease: 'none',
             scrollTrigger: {
               trigger: '#about',
               start: 'top bottom',
               end: 'bottom top',
-              scrub: 1 + i * 0.5,
+              scrub: 1 + i * 0.4,
             },
           }
         );
@@ -67,38 +91,21 @@ export default function About() {
       id="about"
       data-nav-theme="dark"
       ref={rootRef}
-      className="relative overflow-hidden bg-brand-white py-24 md:py-40"
+      className="relative overflow-hidden bg-brand-cream py-24 md:py-40"
     >
-      {/* Falling feathers */}
-      <Feather
+      {/* Purposeful vector marks */}
+      <SparkleArt
         color="#FF6B00"
-        className="feather pointer-events-none absolute right-[7vw] top-[14%] h-32 w-11 opacity-80"
+        className="about-spark pointer-events-none absolute right-[7vw] top-[14%] h-12 w-12 opacity-90"
       />
-      <Feather
-        color="#0D0D0D"
-        className="feather pointer-events-none absolute left-[3vw] top-[46%] hidden h-24 w-8 opacity-30 lg:block"
+      <SparkleArt
+        color="#1F1510"
+        className="about-spark pointer-events-none absolute bottom-[18%] left-[5vw] hidden h-8 w-8 opacity-30 lg:block"
       />
-      <Feather
+      <SparkleArt
         color="#FF6B00"
-        className="feather pointer-events-none absolute bottom-[12%] right-[16vw] hidden h-20 w-7 opacity-60 md:block"
+        className="about-spark pointer-events-none absolute bottom-[30%] right-[14vw] hidden h-6 w-6 opacity-60 md:block"
       />
-      <Feather
-        color="#FF6B00"
-        className="feather pointer-events-none absolute bottom-[26%] left-[10vw] hidden h-16 w-6 opacity-40 xl:block"
-      />
-
-      {/* Small orange paint dabs */}
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute right-[4vw] top-[38%] hidden h-24 w-24 opacity-90 md:block"
-        viewBox="0 0 120 120"
-      >
-        <path
-          d="M62 10c16-2 30 12 32 26 2 14 18 20 16 34s-18 22-28 32-16 24-30 22-24-16-32-28S8 74 14 60s18-20 28-30 12-18 20-20Z"
-          fill="#FF6B00"
-          fillOpacity="0.16"
-        />
-      </svg>
 
       <div className="relative z-10 mx-auto max-w-[1680px] px-5 md:px-10">
         <div className="grid gap-14 md:grid-cols-12 md:gap-8">
@@ -108,21 +115,40 @@ export default function About() {
               Who we are
             </span>
 
-            <div className="about-lines mt-9 md:mt-14">
-              {about.lines.map((line, i) => (
-                <span key={line} className="line-mask">
+            <p
+              className="about-statement mt-9 text-[clamp(1.7rem,4.2vw,4rem)] font-semibold leading-[1.22] tracking-[-0.02em] text-brand-ink md:mt-14"
+              aria-label={about.statement}
+            >
+              {words.map((w, i) => {
+                const last = i === words.length - 1;
+                return (
                   <span
-                    className={`line-inner text-[clamp(1.85rem,4.4vw,4.2rem)] leading-[1.14] tracking-[-0.02em] ${
-                      i === ACCENT_LINE
-                        ? 'font-editorial text-[clamp(2.2rem,5.2vw,5rem)] font-normal italic text-brand-orange'
-                        : 'font-semibold text-brand-ink'
-                    }`}
+                    key={`${w}-${i}`}
+                    aria-hidden="true"
+                    className={`word ${last ? 'font-editorial text-[1.15em] font-normal italic text-brand-orange' : ''}`}
                   >
-                    {line}
+                    {w}{' '}
                   </span>
-                </span>
-              ))}
-            </div>
+                );
+              })}
+            </p>
+
+            {/* Marker underline under the statement */}
+            <svg
+              className="about-underline mt-6 h-6 w-[min(100%,520px)] overflow-visible"
+              viewBox="0 0 600 24"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M6,16 C120,6 260,20 380,10 C470,3 540,14 594,8"
+                fill="none"
+                stroke="#FF6B00"
+                strokeWidth="8"
+                strokeLinecap="round"
+                strokeDasharray="600"
+              />
+            </svg>
           </div>
 
           <aside className="md:col-span-3 md:col-start-10 md:pt-4">
@@ -139,9 +165,29 @@ export default function About() {
             </ul>
             <p className="mt-7 max-w-[34ch] text-sm leading-relaxed text-brand-ink/55">
               Strategy, design and engineering under one roof — a small team
-              obsessed with craft.
+              allergic to generic.
             </p>
           </aside>
+        </div>
+      </div>
+
+      {/* two26-style image marquee — the work sliding past */}
+      <div className="about-marquee relative z-10 mt-16 overflow-hidden md:mt-24" aria-hidden="true">
+        <div className="flex w-max animate-marquee gap-4 md:gap-6" style={{ animationDuration: '52s' }}>
+          {[...projects, ...projects].map((p, i) => (
+            <div
+              key={`${p.id}-${i}`}
+              className="h-36 w-28 shrink-0 overflow-hidden bg-brand-ink/5 md:h-52 md:w-44"
+            >
+              <img
+                src={p.image}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover grayscale-[0.35] transition-all duration-700 hover:grayscale-0"
+              />
+            </div>
+          ))}
         </div>
       </div>
     </section>

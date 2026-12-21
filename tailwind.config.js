@@ -7,9 +7,10 @@ export default {
         brand: {
           orange: '#FF6B00',
           deep: '#E85D00',
-          ink: '#0D0D0D',
-          charcoal: '#161616',
-          paper: '#F7F5F2',
+          ink: '#1F1510', // espresso — premium warm dark (pairs with orange)
+          charcoal: '#1F1510',
+          cream: '#F4EDE3', // warm paper base
+          paper: '#F4EDE3',
           white: '#FFFFFF',
         },
       },
