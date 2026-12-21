@@ -23,14 +23,20 @@ export function initSmoothScroll() {
   gsap.ticker.add(raf);
   gsap.ticker.lagSmoothing(0);
 
-  // Smooth in-page anchors (components may preventDefault first — those are skipped).
+  // Smooth in-page anchors (router links preventDefault first — those are skipped).
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest?.('a[href^="#"]');
     if (!a || a.hasAttribute('data-skip')) return;
     const href = a.getAttribute('href');
-    if (!href || href === '#') return;
-    const el = document.querySelector(href);
+    // Skip hash-router links (e.g. "#/work") and bare hashes.
+    if (!href || href === '#' || href.startsWith('#/')) return;
+    let el = null;
+    try {
+      el = document.querySelector(href);
+    } catch {
+      return;
+    }
     if (!el) return;
     e.preventDefault();
     scrollTo(el, -10);
@@ -71,6 +77,12 @@ export function startScroll() {
   window.removeEventListener('wheel', preventWheel);
   window.removeEventListener('touchmove', preventTouch);
   window.removeEventListener('keydown', preventKeys);
+}
+
+/** Smooth-scroll back to the top of the page. */
+export function scrollToTop() {
+  if (lenis) lenis.scrollTo(0, { duration: 1.2 });
+  else window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 /** Smooth-scroll to an element, selector or pixel offset, with optional offset. */

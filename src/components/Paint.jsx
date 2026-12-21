@@ -1,19 +1,44 @@
-/** Shared organic paint / feather SVG primitives. */
+/** Shared organic paint / vector SVG primitives. */
+import { useLayoutEffect, useRef } from 'react';
+import { gsap, reducedMotion } from '../lib/motion';
 
-export function PaintEdge({ color, className = '', variant = 'a', style }) {
-  const paths = {
-    a: 'M0,62 C90,18 180,88 280,48 C380,10 460,82 560,44 C660,8 740,78 840,42 C940,8 1020,74 1120,40 C1220,8 1330,64 1440,32 L1440,140 L0,140 Z',
-    b: 'M0,36 C110,76 190,14 310,44 C430,74 510,12 630,42 C750,72 830,16 950,46 C1070,76 1170,18 1290,44 C1350,57 1400,42 1440,34 L1440,140 L0,140 Z',
-  };
+/**
+ * Smooth dome divider ("the rounded" from the sketches) — a single curved
+ * boundary between sections that settles into place as the section opens.
+ */
+export function SectionArc({ prev, next, className = '' }) {
+  const ref = useRef(null);
+
+  useLayoutEffect(() => {
+    if (reducedMotion()) return;
+    const el = ref.current;
+    const section = el.closest('section, footer, header, article, div[data-page-top]');
+    if (!section) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        el,
+        { scaleY: 0.62 },
+        {
+          scaleY: 1,
+          transformOrigin: 'top center',
+          ease: 'none',
+          scrollTrigger: { trigger: section, start: 'top bottom', end: 'top 55%', scrub: 0.6 },
+        }
+      );
+    });
+    return () => ctx.revert();
+  }, []);
+
   return (
     <svg
-      viewBox="0 0 1440 140"
+      ref={ref}
+      viewBox="0 0 1440 160"
       preserveAspectRatio="none"
-      className={className}
+      className={`absolute inset-x-0 top-0 z-0 w-full ${className}`}
       aria-hidden="true"
-      style={style}
     >
-      <path d={paths[variant]} fill={color} />
+      <rect width="1440" height="160" fill={prev} />
+      <path d="M0,160 L0,112 Q720,8 1440,112 L1440,160 Z" fill={next} />
     </svg>
   );
 }
@@ -43,38 +68,6 @@ export function PaintSwath({ color = '#FF6B00', className = '', style }) {
         d="M28,168 C70,96 156,214 252,138 C322,84 386,196 478,132 C556,78 618,192 712,128 C790,76 852,182 948,116 C978,96 996,132 982,162 C950,230 858,206 776,238 C676,276 588,220 490,252 C392,284 302,236 204,262 C132,281 58,254 36,226 C20,206 14,192 28,168 Z"
         fill={color}
       />
-    </svg>
-  );
-}
-
-export function Feather({ color = '#FF6B00', className = '' }) {
-  return (
-    <svg viewBox="0 0 64 176" className={className} fill="none" aria-hidden="true">
-      <path
-        d="M34 8C53 47 59 103 39 160c-2 5-6 5-8 0C12 106 16 51 34 8Z"
-        fill={color}
-        fillOpacity="0.12"
-        stroke={color}
-        strokeOpacity="0.5"
-        strokeWidth="1.6"
-      />
-      <path
-        d="M33.5 22c-2 44 0 94 2 128"
-        stroke={color}
-        strokeOpacity="0.65"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <g stroke={color} strokeOpacity="0.4" strokeWidth="1.3" strokeLinecap="round">
-        <path d="M33 40 L21 52" />
-        <path d="M33.4 40 L45 51" />
-        <path d="M33 62 L19 76" />
-        <path d="M33.6 62 L47 74" />
-        <path d="M33.3 86 L20 100" />
-        <path d="M34 86 L47 98" />
-        <path d="M33.6 110 L22 124" />
-        <path d="M34.2 110 L46 122" />
-      </g>
     </svg>
   );
 }
