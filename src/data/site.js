@@ -50,14 +50,98 @@ export const about = {
     'that are not just seen,',
     'but remembered.',
   ],
+  // two26-style service rows: a two-word display label + one punchy line.
   services: [
-    'Art Direction',
-    'Web Design',
-    'Development',
-    'Motion & Interaction',
-    'Brand Identity',
+    {
+      a: 'Art',
+      b: 'Direction',
+      desc: 'We keep every piece pointing the same way — from the big idea down to the smallest detail.',
+    },
+    {
+      a: 'Web',
+      b: 'Design',
+      desc: 'We turn brands into digital experiences that look sharp, feel right and are easy to use.',
+    },
+    {
+      a: 'Motion',
+      b: 'Design',
+      desc: 'We make brands move — because standing still just isn’t enough.',
+    },
+    {
+      a: 'Brand',
+      b: 'Identity',
+      desc: 'A distinctive look, feel and personality that feels unmistakably yours.',
+    },
+    {
+      a: 'Creative',
+      b: 'Development',
+      desc: 'Fast, accessible front-end builds where the motion feels buttery smooth.',
+    },
   ],
 };
+
+// Sample praise — replace with real client words when they arrive.
+export const testimonials = [
+  {
+    quote:
+      'ONE Studio took our messy idea and gave it a shape we instantly believed in. A year later, the site still turns heads.',
+    name: 'Maya K.',
+    role: 'Founder, Terra Coffee',
+    avatar: '/images/avatar-1.jpg',
+  },
+  {
+    quote:
+      'Sharp, fast and allergic to generic — exactly what we needed. They treated our launch like their own.',
+    name: 'Leo T.',
+    role: 'Creative Lead, Nocturne Records',
+    avatar: '/images/avatar-2.jpg',
+  },
+  {
+    quote:
+      'The kind of team that makes hard decisions feel easy. Every detail was considered, nothing was accidental.',
+    name: 'Sara M.',
+    role: 'Director, Atelier Noir',
+    avatar: '/images/avatar-3.jpg',
+  },
+  {
+    quote:
+      'We asked for a website and got a whole new way to talk about ourselves. Still bragging about the process.',
+    name: 'Daniel O.',
+    role: 'Co-founder, Flux Finance',
+    avatar: '/images/avatar-4.jpg',
+  },
+];
+
+export const faq = [
+  {
+    q: 'What kind of projects do you take on?',
+    a: 'Branding, web design, motion and development — mostly for people who refuse to blend in. If there’s room to think and build something with character, we’re interested.',
+  },
+  {
+    q: 'How much does a project cost?',
+    a: 'It depends on scope, but we’ll always tell you straight. Send us the brief and you’ll get a clear number — no mystery invoices, no surprise line items.',
+  },
+  {
+    q: 'Do you work with clients outside Rwanda?',
+    a: 'All the time. The studio is in Kigali, the work is worldwide — time zones have never stopped a good idea.',
+  },
+  {
+    q: 'How long does a project take?',
+    a: 'Most engagements run six to twelve weeks. Tighter timelines are possible when the brief is clear and the coffee is good.',
+  },
+  {
+    q: 'Do you build what you design?',
+    a: 'Yes — design and development sit at the same table here. What you see in the mockups is what ships, pixel for pixel and frame for frame.',
+  },
+  {
+    q: 'How soon can we start?',
+    a: 'Yesterday, ideally. Send the message and we’ll tell you the next open slot within a day.',
+  },
+];
+
+// Closing line between Selected Works and Services (two26 rhythm).
+export const keepGoing =
+  'We could show more, but there’s a whole page for that.';
 
 export const projects = [
   {

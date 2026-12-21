@@ -2,6 +2,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { useLayoutEffect, useRef } from 'react';
 import { gsap, reducedMotion } from '../lib/motion';
 import { projects, contact } from '../data/site';
+import WorkCard from '../components/WorkCard';
 
 /** Project case study — one page per project, with prev/next storytelling. */
 export default function Project() {
@@ -37,6 +38,15 @@ export default function Project() {
         duration: 0.9,
         ease: 'power3.out',
         scrollTrigger: { trigger: '.case-story', start: 'top 85%' },
+      });
+
+      // The TV scales gently into view.
+      gsap.from('.case-tv', {
+        y: 60,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '.case-tv', start: 'top 85%' },
       });
     }, rootRef);
     return () => ctx.revert();
@@ -132,7 +142,8 @@ export default function Project() {
         </div>
       </div>
 
-      {/* The TV — a hand-drawn set showing the project preview (sketch #4) */}
+      {/* The TV — a hand-drawn set showing the project preview (sketch #4).
+          Real motion for the real project: no invented case-study imagery. */}
       {project.video && (
         <section className="case-tv mx-auto max-w-[1680px] px-5 pb-8 md:px-10 md:pb-12">
           <div className="mx-auto max-w-3xl">
@@ -204,6 +215,35 @@ export default function Project() {
           </div>
         </section>
       )}
+
+      {/* More works — two26 storytelling tail */}
+      <section className="case-more mx-auto max-w-[1680px] px-5 pb-6 md:px-10 md:pb-10">
+        <div className="mb-9 flex items-baseline justify-between border-t border-brand-ink/10 pt-10">
+          <span className="eyebrow text-brand-ink">
+            <i className="eyebrow-dot" aria-hidden="true" />
+            More works
+          </span>
+          <Link
+            to="/work"
+            className="text-[11px] font-semibold uppercase tracking-[0.24em] text-brand-ink/60 transition-colors hover:text-brand-orange"
+          >
+            All projects →
+          </Link>
+        </div>
+        <div className="work-grid grid grid-cols-1 gap-x-6 gap-y-12 md:grid-cols-3 md:gap-y-10">
+          {projects
+            .filter((p) => p.id !== slug)
+            .slice(0, 3)
+            .map((p, i) => (
+              <WorkCard
+                key={p.id}
+                project={p}
+                index={i}
+                layout={{ col: '', aspect: 'aspect-[4/3]', mobile: '' }}
+              />
+            ))}
+        </div>
+      </section>
 
       {/* Prev / next */}
       <nav

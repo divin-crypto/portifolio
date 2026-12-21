@@ -3,6 +3,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { gsap, reducedMotion } from '../lib/motion';
 import { contact, brand } from '../data/site';
 import { ArrowArt, SparkleArt } from './VectorArt';
+import { MegaphoneArt } from './PeopleArt';
 import { SectionArc } from './Paint';
 
 /** Home closing CTA — espresso panel with hand-drawn vector art. */
@@ -47,6 +48,8 @@ export default function LetsTalk() {
       <SectionArc prev="#F4EDE3" next="#1F1510" className="h-16 md:h-24" />
       <SparkleArt className="talk-art pointer-events-none absolute left-[8vw] top-[14%] h-16 w-16 opacity-80" />
       <ArrowArt className="talk-art pointer-events-none absolute right-[7vw] top-[20%] hidden h-28 w-40 opacity-90 lg:block" />
+      {/* The megaphone — the CTA, amplified (white line-work for the dark panel) */}
+      <MegaphoneArt className="talk-art pointer-events-none absolute bottom-[6%] right-[4vw] hidden h-56 w-56 xl:block" />
 
       <div className="talk-inner relative z-10 mx-auto max-w-[1680px] px-5 text-center md:px-10">
         <span className="talk-reveal eyebrow justify-center text-white/60">
@@ -63,6 +66,11 @@ export default function LetsTalk() {
             talk
           </span>
         </h2>
+
+        <p className="talk-reveal mx-auto mt-7 max-w-[44ch] text-[15px] leading-relaxed text-white/70 md:text-base">
+          Seen enough? We make things like this — for you too. Send the brief and
+          we&apos;ll show you what it could look like.
+        </p>
 
         <div className="talk-reveal mt-10 flex flex-col items-center gap-6">
           <a

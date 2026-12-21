@@ -69,37 +69,61 @@ export default function WorkCard({ project, index, layout }) {
           </span>
         </div>
 
-        <div className="mt-4 flex items-start justify-between gap-5">
-          <div className="min-w-0">
-            <span className="text-[11px] font-bold tabular-nums tracking-[0.2em] text-brand-orange">
-              {String(index + 1).padStart(2, '0')}
+        <div className="mt-4 flex items-center justify-between gap-4">
+          <div className="flex min-w-0 items-start gap-4">
+            {/* Logo-style badge (two26 card meta) */}
+            <span
+              aria-hidden="true"
+              className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-brand-ink/20 text-xs font-bold uppercase tracking-wider text-brand-ink/70 transition-colors duration-300 group-hover:border-brand-orange group-hover:bg-brand-orange group-hover:text-white"
+            >
+              {project.title.charAt(0)}
             </span>
-            <h3 className="sr-only">{project.title}</h3>
-            <span className="relative mt-1 inline-block font-display text-2xl font-black uppercase leading-none tracking-tight md:text-4xl">
-              <span className="transition-colors duration-300 group-hover:text-brand-orange">
-                {project.title}
+            <div className="min-w-0">
+              <h3 className="sr-only">{project.title}</h3>
+              <span className="relative block font-display text-2xl font-bold uppercase leading-none tracking-tight md:text-4xl">
+                <span className="transition-colors duration-300 group-hover:text-brand-orange">
+                  {project.title}
+                </span>
+                <svg
+                  className="paint-underline absolute -bottom-1.5 left-0 h-3 w-full"
+                  viewBox="0 0 300 12"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3,8 C64,2 122,10 184,5 C232,1.5 268,8 297,4"
+                    stroke="#FF6B00"
+                    strokeWidth="6"
+                    fill="none"
+                    strokeLinecap="round"
+                  />
+                </svg>
               </span>
-              <svg
-                className="paint-underline absolute -bottom-1.5 left-0 h-3 w-full"
-                viewBox="0 0 300 12"
-                preserveAspectRatio="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M3,8 C64,2 122,10 184,5 C232,1.5 268,8 297,4"
-                  stroke="#FF6B00"
-                  strokeWidth="6"
-                  fill="none"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
-            <p className="mt-2 text-sm text-brand-ink/60">
-              {project.category}
-              <span className="mx-2 text-brand-ink/30">·</span>
-              {project.year}
-            </p>
+              <p className="mt-2 text-sm text-brand-ink/60">
+                {project.category}
+                <span className="mx-2 text-brand-ink/30">·</span>
+                {project.year}
+              </p>
+            </div>
           </div>
+
+          {/* Orange circle arrow */}
+          <span
+            aria-hidden="true"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-orange text-white transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-45 group-hover:scale-110"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M7 17 L17 7 M9 7 h8 v8" />
+            </svg>
+          </span>
         </div>
       </Link>
     </article>

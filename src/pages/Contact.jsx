@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import { useLayoutEffect, useRef } from 'react';
 import { gsap, reducedMotion } from '../lib/motion';
 import { contact, team, brand } from '../data/site';
-import { EnvelopeArt, SparkleArt } from '../components/VectorArt';
+import { SparkleArt } from '../components/VectorArt';
+import { EnvelopePersonArt } from '../components/PeopleArt';
 
 const ICONS = {
   x: 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z',
@@ -144,8 +145,8 @@ export default function Contact() {
 
           {/* Right column — vector art, team, studio */}
           <div className="lg:col-span-4 lg:col-start-9">
-            <div className="contact-reveal mx-auto max-w-[240px] lg:mx-0">
-              <EnvelopeArt className="h-auto w-full" />
+            <div className="contact-reveal mx-auto max-w-[300px] lg:mx-0">
+              <EnvelopePersonArt className="h-auto w-full" />
             </div>
 
             <div className="contact-reveal mt-10">

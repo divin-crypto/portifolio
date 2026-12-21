@@ -1,7 +1,15 @@
 import { useLayoutEffect, useRef } from 'react';
 import { gsap, reducedMotion } from '../lib/motion';
-import { about, projects } from '../data/site';
+import { about } from '../data/site';
+import { SectionArc } from './Paint';
 import { SparkleArt } from './VectorArt';
+
+const SHOTS = [
+  '/images/about-1.jpg',
+  '/images/about-2.jpg',
+  '/images/about-3.jpg',
+  '/images/about-4.jpg',
+];
 
 /**
  * WHO WE ARE — two26 "a bit about us" style: the statement lights up
@@ -91,8 +99,11 @@ export default function About() {
       id="about"
       data-nav-theme="dark"
       ref={rootRef}
-      className="relative overflow-hidden bg-brand-cream py-24 md:py-40"
+      className="relative overflow-hidden bg-brand-cream pb-24 pt-28 md:pb-40 md:pt-32"
     >
+      {/* Dome: the orange marquee above curves into the cream page */}
+      <SectionArc prev="#FF6B00" next="#F4EDE3" className="h-16 md:h-24" />
+
       {/* Purposeful vector marks */}
       <SparkleArt
         color="#FF6B00"
@@ -156,10 +167,10 @@ export default function About() {
             <ul className="services mt-5">
               {about.services.map((s) => (
                 <li
-                  key={s}
+                  key={s.a + s.b}
                   className="border-b border-brand-ink/10 py-3.5 text-[13px] font-semibold uppercase tracking-[0.14em] text-brand-ink/85"
                 >
-                  {s}
+                  {s.a} {s.b}
                 </li>
               ))}
             </ul>
@@ -171,20 +182,20 @@ export default function About() {
         </div>
       </div>
 
-      {/* two26-style image marquee — the work sliding past */}
+      {/* two26-style image marquee — studio shots sliding past */}
       <div className="about-marquee relative z-10 mt-16 overflow-hidden md:mt-24" aria-hidden="true">
         <div className="flex w-max animate-marquee gap-4 md:gap-6" style={{ animationDuration: '52s' }}>
-          {[...projects, ...projects].map((p, i) => (
+          {[...SHOTS, ...SHOTS].map((src, i) => (
             <div
-              key={`${p.id}-${i}`}
+              key={`${src}-${i}`}
               className="h-36 w-28 shrink-0 overflow-hidden bg-brand-ink/5 md:h-52 md:w-44"
             >
               <img
-                src={p.image}
+                src={src}
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover grayscale-[0.35] transition-all duration-700 hover:grayscale-0"
+                className="h-full w-full object-cover grayscale-[0.25] transition-all duration-700 hover:grayscale-0"
               />
             </div>
           ))}
