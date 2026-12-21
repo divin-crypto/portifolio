@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 import { useLayoutEffect, useRef } from 'react';
 import { gsap, reducedMotion } from '../lib/motion';
-import { projects } from '../data/site';
+import { projects, keepGoing } from '../data/site';
 import WorkCard from './WorkCard';
+import { CarriersArt } from './PeopleArt';
 
 /** Home preview of the portfolio — first three projects + see-all link. */
 export default function SelectedWorks() {
@@ -18,6 +19,22 @@ export default function SelectedWorks() {
         stagger: 0.1,
         ease: 'power3.out',
         scrollTrigger: { trigger: '.work-heading', start: 'top 85%' },
+      });
+
+      gsap.from('.keep-going', {
+        y: 44,
+        opacity: 0,
+        duration: 0.95,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '.keep-going', start: 'top 88%' },
+      });
+
+      gsap.from('.work-pitch', {
+        y: 30,
+        opacity: 0,
+        duration: 0.85,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '.work-pitch', start: 'top 90%' },
       });
 
       gsap.fromTo(
@@ -53,7 +70,10 @@ export default function SelectedWorks() {
       className="relative overflow-hidden bg-brand-cream pb-24 pt-16 md:pb-40 md:pt-24"
     >
       <div className="relative z-10 mx-auto max-w-[1680px] px-5 md:px-10">
-        <header className="work-heading mb-14 md:mb-28">
+        <header className="work-heading relative mb-14 md:mb-28">
+          {/* Two people carrying the brand — hand-drawn, held up beside the work */}
+          <CarriersArt className="pointer-events-none absolute bottom-2 right-0 hidden h-40 w-[19rem] xl:block xl:h-48 xl:w-[23rem]" />
+
           <div className="mb-5 flex items-baseline justify-between">
             <span className="eyebrow text-brand-ink">
               <i className="eyebrow-dot" aria-hidden="true" />
@@ -63,6 +83,14 @@ export default function SelectedWorks() {
               Kind of proud
             </span>
           </div>
+
+          {/* The pitch — study of Webflow branding studios: say what you see, then claim it */}
+          <p className="work-pitch mb-10 max-w-[34ch] font-display text-[clamp(1.25rem,2.6vw,2rem)] font-bold uppercase leading-[1.1] tracking-tight text-brand-ink md:mb-14">
+            Like what you see?{' '}
+            <span className="font-editorial font-normal italic tracking-normal text-brand-orange">
+              We make things like this.
+            </span>
+          </p>
 
           <div className="relative inline-block">
             <div
@@ -91,11 +119,15 @@ export default function SelectedWorks() {
           ))}
         </div>
 
-        <div className="mt-16 flex justify-center md:mt-24">
+        {/* two26-style closing statement + pill */}
+        <div className="mt-16 flex flex-col items-center gap-9 text-center md:mt-28">
+          <p className="keep-going max-w-[17ch] font-display text-[clamp(1.9rem,5vw,4rem)] font-bold uppercase leading-[1.02] tracking-tight text-brand-orange">
+            {keepGoing}
+          </p>
           <Link
             to="/work"
             data-cursor-label="All"
-            className="group inline-flex items-center gap-3 border border-brand-ink/25 px-8 py-4 text-xs font-bold uppercase tracking-[0.24em] text-brand-ink transition-colors duration-300 hover:border-brand-orange hover:bg-brand-orange hover:text-white"
+            className="group inline-flex items-center gap-3 rounded-full bg-brand-ink px-9 py-4 text-xs font-bold uppercase tracking-[0.24em] text-white transition-all duration-300 hover:scale-105 hover:bg-brand-orange"
           >
             See all projects
             <span className="transition-transform duration-300 group-hover:translate-x-1.5">→</span>

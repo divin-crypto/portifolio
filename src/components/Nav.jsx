@@ -153,6 +153,21 @@ export default function Nav() {
             ))}
           </nav>
 
+          <Link
+            to="/contact"
+            onClick={(e) => go(e, '/contact')}
+            data-cursor-label="Talk"
+            className={`group ml-4 hidden items-center gap-2.5 rounded-full px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.16em] transition-transform duration-300 hover:scale-105 md:inline-flex ${
+              light ? 'bg-white text-brand-ink' : 'bg-brand-ink text-white'
+            }`}
+          >
+            Let&apos;s talk
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 rounded-full bg-brand-orange transition-transform duration-300 group-hover:scale-150"
+            />
+          </Link>
+
           <button
             type="button"
             className="relative z-[70] flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"

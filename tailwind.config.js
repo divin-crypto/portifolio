@@ -15,9 +15,12 @@ export default {
         },
       },
       fontFamily: {
-        display: ['Archivo', 'Helvetica Neue', 'Arial', 'sans-serif'],
-        body: ['Archivo', 'Helvetica Neue', 'Arial', 'sans-serif'],
-        editorial: ['Instrument Serif', 'Georgia', 'serif'],
+        // Closest free matches for two26's type system:
+        // PP Neue Montreal → Inter, MD Nichrome (display) → Space Grotesk.
+        display: ['"Space Grotesk"', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        body: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        sans: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        editorial: ['"Instrument Serif"', 'Georgia', 'serif'],
       },
       screens: {
         xs: '440px',

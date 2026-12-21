@@ -22,6 +22,11 @@ export default function Hero({ ready }) {
       tl.from('.hero-letter .char', { yPercent: 120, duration: 1.1, stagger: 0.09 })
         .from('.hero-studio', { yPercent: 70, opacity: 0, duration: 0.9 }, '-=0.62')
         .from('.hero-splat', { scale: 0, opacity: 0, duration: 1.1, ease: 'elastic.out(1, 0.62)' }, '-=0.75')
+        .from(
+          '.hero-pill',
+          { scale: 0.5, opacity: 0, duration: 0.6, stagger: 0.14, ease: 'back.out(2.2)' },
+          '-=0.9'
+        )
         .from('.hero-meta > *', { y: 26, opacity: 0, duration: 0.7, stagger: 0.08 }, '-=0.7');
     }, rootRef);
     return () => ctx.revert();
@@ -100,7 +105,7 @@ export default function Hero({ ready }) {
       />
 
       <div className="relative z-10 px-4 pb-24 pt-28 md:pb-28 md:pt-32">
-        <div ref={wordRef} className="mx-auto max-w-[1680px] will-change-transform">
+        <div ref={wordRef} className="relative mx-auto max-w-[1680px] will-change-transform">
           <h1
             aria-label="ONE studio"
             className="flex justify-center font-display font-black uppercase leading-[0.82] tracking-[-0.035em] text-white"
@@ -156,6 +161,17 @@ export default function Hero({ ready }) {
               />
             </svg>
           </div>
+
+          {/* two26-style floating pill badges */}
+          <span className="hero-pill pointer-events-none absolute left-[3%] top-[1%] hidden -rotate-2 rounded-full bg-brand-ink px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white shadow-[0_14px_34px_-14px_rgba(0,0,0,0.55)] lg:block">
+            Design &amp; motion
+          </span>
+          <span className="hero-pill pointer-events-none absolute right-[5%] top-[36%] hidden rotate-2 rounded-full bg-white px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-brand-ink shadow-[0_14px_34px_-14px_rgba(0,0,0,0.35)] lg:block">
+            Kigali — worldwide
+          </span>
+          <span className="hero-pill pointer-events-none absolute bottom-[2%] left-[16%] hidden -rotate-1 rounded-full bg-brand-ink px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white shadow-[0_14px_34px_-14px_rgba(0,0,0,0.55)] lg:block">
+            No templates, ever
+          </span>
         </div>
       </div>
 
@@ -167,7 +183,7 @@ export default function Hero({ ready }) {
           </span>
           <span className="transition-colors group-hover:text-brand-ink">Scroll to explore</span>
         </a>
-        <span className="hidden md:block">Creative agency — no funny business</span>
+        <span className="hidden md:block">Creative agency — zero fluff</span>
         <span className="flex items-center gap-2">
           <span className="hidden sm:inline">Kigali — Worldwide</span>
           <span className="tabular-nums">(01)</span>

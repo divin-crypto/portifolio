@@ -40,7 +40,42 @@ export default function Work() {
       className="relative overflow-hidden bg-brand-cream pb-24 pt-32 md:pb-40 md:pt-44"
     >
       <div className="mx-auto max-w-[1680px] px-5 md:px-10">
-        <header className="work-intro mb-14 md:mb-24">
+        <header className="work-intro relative mb-14 md:mb-24">
+          {/* Hand-authored line cat (two26's mascot energy, our own drawing) */}
+          <svg
+            viewBox="0 0 220 140"
+            className="pointer-events-none absolute right-0 top-2 hidden h-28 w-44 -scale-x-100 lg:block xl:h-32 xl:w-52"
+            fill="none"
+            stroke="#1F1510"
+            strokeWidth="5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            {/* body + head */}
+            <path d="M40,70 C34,50 48,34 76,32 C104,30 132,38 152,52 C162,44 176,42 184,50 C192,58 190,70 180,74 C172,77 164,74 160,68" />
+            {/* ears */}
+            <path d="M168,46 L166,32 L178,42" />
+            <path d="M182,44 L188,32 L190,46" />
+            {/* tail */}
+            <path d="M40,70 C26,66 18,50 26,36 C30,28 40,26 44,34" />
+            {/* legs */}
+            <path d="M70,96 L66,124" />
+            <path d="M88,98 L92,126" />
+            <path d="M130,94 L126,126" />
+            <path d="M150,90 L156,124" />
+            {/* belly */}
+            <path d="M70,96 C90,104 118,102 130,94" />
+            {/* paws */}
+            <path d="M62,124 h10 M88,126 h10 M122,126 h10 M152,124 h10" />
+            {/* face */}
+            <circle cx="176" cy="58" r="2.5" fill="#1F1510" stroke="none" />
+            <path d="M188,62 l5,2" />
+            <path d="M192,56 h13 M193,64 h12" strokeWidth="3" />
+            {/* collar */}
+            <path d="M158,64 C163,69 168,72 174,73" stroke="#FF6B00" strokeWidth="5" />
+          </svg>
+
           <div className="mb-5 flex items-baseline justify-between">
             <span className="eyebrow text-brand-ink">
               <i className="eyebrow-dot" aria-hidden="true" />
