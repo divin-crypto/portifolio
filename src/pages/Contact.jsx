@@ -110,6 +110,13 @@ export default function Contact() {
               </span>
             </h1>
 
+            {/* The claim — who can build your site? Us, first. */}
+            <p className="contact-reveal mt-8 max-w-[44ch] text-lg leading-snug text-white/85 md:text-2xl">
+              Who can build your site?{' '}
+              <span className="font-semibold text-white">We’re the first answer</span> —
+              anywhere in the world.
+            </p>
+
             {/* Prominent email with white paint swipe on hover */}
             <div className="contact-reveal mt-12 md:mt-16">
               <p className="mb-3 text-[11px] uppercase tracking-[0.3em] text-white/70">

@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap, reducedMotion } from '../lib/motion';
 import { faq } from '../data/site';
 
@@ -9,6 +9,24 @@ import { faq } from '../data/site';
 export default function Faq() {
   const rootRef = useRef(null);
   const [open, setOpen] = useState(0);
+
+  // FAQPage structured data — straight from the copy above so search results
+  // and AI answers (GEO) quote the same words the page shows.
+  useEffect(() => {
+    const el = document.createElement('script');
+    el.type = 'application/ld+json';
+    el.textContent = JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    });
+    document.head.appendChild(el);
+    return () => el.remove();
+  }, []);
 
   useLayoutEffect(() => {
     if (reducedMotion()) return;
