@@ -108,9 +108,9 @@ export const about = {
       desc: 'Get found by the people already searching — technical fixes, content and keywords that pull real traffic.',
     },
     {
-      a: 'Geo',
-      b: 'Targeting',
-      desc: 'Rank in the places you serve — location pages, maps and local search signals that put you on the map, literally.',
+      a: 'GEO',
+      b: 'Optimization',
+      desc: 'Get cited by the AI answers — structure your content so ChatGPT, AI Overviews and Perplexity quote you instead of your competitors.',
     },
   ],
 };
