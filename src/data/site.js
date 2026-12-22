@@ -102,6 +102,16 @@ export const about = {
       b: 'Systems',
       desc: 'Component libraries and brand systems that keep everything consistent as you grow.',
     },
+    {
+      a: 'SEO',
+      b: 'Strategy',
+      desc: 'Get found by the people already searching — technical fixes, content and keywords that pull real traffic.',
+    },
+    {
+      a: 'Geo',
+      b: 'Targeting',
+      desc: 'Rank in the places you serve — location pages, maps and local search signals that put you on the map, literally.',
+    },
   ],
 };
 
