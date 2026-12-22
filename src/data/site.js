@@ -77,6 +77,31 @@ export const about = {
       b: 'Development',
       desc: 'Fast, accessible front-end builds where the motion feels buttery smooth.',
     },
+    {
+      a: 'Site',
+      b: 'Management',
+      desc: 'Care plans, updates and content swaps — we keep what we build fast, safe and always current.',
+    },
+    {
+      a: 'Business',
+      b: 'Portfolio',
+      desc: 'Company and portfolio sites that make established businesses look as sharp as they actually are.',
+    },
+    {
+      a: 'Online',
+      b: 'Shops',
+      desc: 'E-commerce builds that turn browsers into buyers — quick, clear and easy to run.',
+    },
+    {
+      a: 'Landing',
+      b: 'Pages',
+      desc: 'Campaign and launch pages with exactly one job: convert. One page, done right.',
+    },
+    {
+      a: 'Design',
+      b: 'Systems',
+      desc: 'Component libraries and brand systems that keep everything consistent as you grow.',
+    },
   ],
 };
 
