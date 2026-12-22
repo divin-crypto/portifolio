@@ -3,6 +3,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { gsap, reducedMotion } from '../lib/motion';
 import { projects } from '../data/site';
 import WorkCard from '../components/WorkCard';
+import { GildedLetterArt } from '../components/PeopleArt';
 
 /** Work index — every project, editorial rows, hover video previews. */
 export default function Work() {
@@ -18,6 +19,30 @@ export default function Work() {
         stagger: 0.1,
         ease: 'power3.out',
         scrollTrigger: { trigger: '.work-intro', start: 'top 80%' },
+      });
+
+      // The gilded seal turns slowly with the scroll.
+      gsap.to('.work-seal', {
+        rotation: 360,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.work-intro',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1.4,
+        },
+      });
+
+      gsap.utils.toArray('[data-float]').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 18 },
+          {
+            y: -18,
+            ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1.2 },
+          }
+        );
       });
 
       gsap.utils.toArray('.work-card').forEach((card) => {
@@ -41,6 +66,9 @@ export default function Work() {
     >
       <div className="mx-auto max-w-[1680px] px-5 md:px-10">
         <header className="work-intro relative mb-14 md:mb-24">
+          {/* Hand-gilded letter — a maker's mark above the work */}
+          <GildedLetterArt className="work-seal mb-7 block h-16 w-16 md:h-20 md:w-20" />
+
           {/* Hand-authored line cat (two26's mascot energy, our own drawing) */}
           <svg
             viewBox="0 0 220 140"
@@ -110,6 +138,17 @@ export default function Work() {
           <p className="max-w-md font-editorial text-2xl italic leading-snug text-brand-ink md:text-3xl">
             Have a project in mind? Let’s make something people remember.
           </p>
+
+          {/* Generated vector-style boy — the idea, pointing up */}
+          <img
+            src="/images/ill-boy.png"
+            alt=""
+            data-float
+            loading="lazy"
+            decoding="async"
+            className="hidden h-32 w-auto select-none md:block xl:h-40"
+          />
+
           <Link
             to="/contact"
             data-cursor-label="Talk"

@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef } from 'react';
 import { gsap, reducedMotion } from '../lib/motion';
 import { projects, keepGoing } from '../data/site';
 import WorkCard from './WorkCard';
-import { CarriersArt } from './PeopleArt';
+import { CarriersArt, FingerArt } from './PeopleArt';
 
 /** Home preview of the portfolio — first three projects + see-all link. */
 export default function SelectedWorks() {
@@ -84,13 +84,17 @@ export default function SelectedWorks() {
             </span>
           </div>
 
-          {/* The pitch — study of Webflow branding studios: say what you see, then claim it */}
-          <p className="work-pitch mb-10 max-w-[34ch] font-display text-[clamp(1.25rem,2.6vw,2rem)] font-bold uppercase leading-[1.1] tracking-tight text-brand-ink md:mb-14">
-            Like what you see?{' '}
-            <span className="font-editorial font-normal italic tracking-normal text-brand-orange">
-              We make things like this.
-            </span>
-          </p>
+          {/* The pitch — study of Webflow branding studios: say what you see, then claim it.
+              The finger points straight at the claim. */}
+          <div className="mb-10 flex items-start gap-5 md:mb-14">
+            <FingerArt className="mt-1 hidden h-14 w-16 shrink-0 -rotate-6 sm:block lg:h-16 lg:w-20" />
+            <p className="work-pitch max-w-[34ch] font-display text-[clamp(1.25rem,2.6vw,2rem)] font-bold uppercase leading-[1.1] tracking-tight text-brand-ink">
+              Like what you see?{' '}
+              <span className="font-editorial font-normal italic tracking-normal text-brand-orange">
+                We make things like this.
+              </span>
+            </p>
+          </div>
 
           <div className="relative inline-block">
             <div

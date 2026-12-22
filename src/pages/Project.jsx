@@ -48,6 +48,18 @@ export default function Project() {
         ease: 'power3.out',
         scrollTrigger: { trigger: '.case-tv', start: 'top 85%' },
       });
+
+      gsap.utils.toArray('[data-float]').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 18 },
+          {
+            y: -18,
+            ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1.2 },
+          }
+        );
+      });
     }, rootRef);
     return () => ctx.revert();
   }, [slug]);
@@ -107,6 +119,15 @@ export default function Project() {
             </p>
           </div>
           <aside className="md:col-span-4 md:col-start-9">
+            {/* Generated vector-style figure — someone already working on it */}
+            <img
+              src="/images/ill-laptop.png"
+              alt=""
+              data-float
+              loading="lazy"
+              decoding="async"
+              className="mb-8 hidden w-48 select-none md:block"
+            />
             <p className="text-[11px] uppercase tracking-[0.28em] text-brand-ink/45">Services</p>
             <ul className="mt-4">
               {(project.tags || []).map((t) => (

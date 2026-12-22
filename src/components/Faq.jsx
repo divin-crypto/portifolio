@@ -35,6 +35,18 @@ export default function Faq() {
         ease: 'power3.out',
         scrollTrigger: { trigger: '.faq-list', start: 'top 85%' },
       });
+
+      gsap.utils.toArray('[data-float]').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 18 },
+          {
+            y: -18,
+            ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1.3 },
+          }
+        );
+      });
     }, rootRef);
     return () => ctx.revert();
   }, []);
@@ -62,6 +74,16 @@ export default function Faq() {
             <p className="mt-6 max-w-[30ch] text-sm leading-relaxed text-brand-ink/55">
               Straight answers. If yours isn’t here, the inbox is always open.
             </p>
+
+            {/* Generated vector-style finger — pointing at the questions */}
+            <img
+              src="/images/ill-finger.png"
+              alt=""
+              data-float
+              loading="lazy"
+              decoding="async"
+              className="mt-9 hidden w-36 select-none md:block md:w-44"
+            />
           </header>
 
           <div className="faq-list md:col-span-7 md:col-start-6">

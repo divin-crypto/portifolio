@@ -53,6 +53,18 @@ export default function Contact() {
           scrollTrigger: { trigger: '#contact', start: 'top bottom', end: 'bottom top', scrub: 1.2 },
         }
       );
+
+      gsap.utils.toArray('[data-float]').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 18 },
+          {
+            y: -18,
+            ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1.2 },
+          }
+        );
+      });
     }, rootRef);
     return () => ctx.revert();
   }, []);
@@ -74,6 +86,15 @@ export default function Contact() {
       <div className="contact-inner relative z-10 mx-auto max-w-[1680px] px-5 md:px-10">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
+            {/* Generated vector-style gilded letter — hand-laid mark of the studio */}
+            <img
+              src="/images/ill-gilded.png"
+              alt=""
+              data-float
+              loading="lazy"
+              decoding="async"
+              className="mb-7 block w-16 select-none md:w-20"
+            />
             <span className="contact-reveal eyebrow text-white">
               <i className="eyebrow-dot" style={{ background: '#FFFFFF' }} aria-hidden="true" />
               Get in touch
