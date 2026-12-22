@@ -1,18 +1,62 @@
 import { useLayoutEffect, useRef } from 'react';
-import { gsap, reducedMotion } from '../lib/motion';
+import { gsap, ScrollTrigger, reducedMotion } from '../lib/motion';
 import { about } from '../data/site';
 import { PainterArt } from './PeopleArt';
 
 /**
  * OUR SERVICES — two26's signature layout: service labels alternately placed
  * along a hand-drawn winding path that draws itself as you scroll.
+ * The curve is measured from the rows themselves, so it stays correct no
+ * matter how many services the list holds.
  */
 export default function Services() {
   const rootRef = useRef(null);
 
   useLayoutEffect(() => {
-    if (reducedMotion()) return;
+    let onResize;
     const ctx = gsap.context(() => {
+      const wrap = rootRef.current.querySelector('.services-rows');
+      const svg = wrap.querySelector('svg');
+      const path = wrap.querySelector('.services-path');
+      const rows = Array.from(wrap.querySelectorAll('.service-row'));
+      const animate = !reducedMotion();
+
+      // Fit the curve through the dot of every row (alternate 46% / 52%).
+      const layoutPath = () => {
+        const wRect = wrap.getBoundingClientRect();
+        if (!wRect.width || !rows.length) return;
+        const pts = rows.map((row, i) => {
+          const rRect = row.getBoundingClientRect();
+          return {
+            x: (i % 2 === 1 ? 0.46 : 0.52) * wRect.width,
+            y: rRect.top - wRect.top + rRect.height / 2,
+          };
+        });
+        const f = (n) => n.toFixed(1);
+        let d = `M${f(pts[0].x)},${f(pts[0].y)}`;
+        for (let i = 1; i < pts.length; i++) {
+          const p0 = pts[i - 1];
+          const p1 = pts[i];
+          const dy = (p1.y - p0.y) * 0.5;
+          d += ` C${f(p0.x)},${f(p0.y + dy)} ${f(p1.x)},${f(p1.y - dy)} ${f(p1.x)},${f(p1.y)}`;
+        }
+        svg.setAttribute(
+          'viewBox',
+          `0 0 ${Math.round(wRect.width)} ${Math.round(wRect.height)}`
+        );
+        path.setAttribute('d', d);
+        if (animate) {
+          const len = path.getTotalLength();
+          path.style.strokeDasharray = String(len);
+          path.style.strokeDashoffset = String(len);
+        } else {
+          path.style.strokeDasharray = '';
+          path.style.strokeDashoffset = '';
+        }
+      };
+
+      layoutPath();
+
       gsap.from('.services-eyebrow', {
         opacity: 0,
         x: -26,
@@ -28,35 +72,47 @@ export default function Services() {
         scrollTrigger: { trigger: '.services-title', start: 'top 88%' },
       });
 
-      // The winding path draws itself as the section passes by.
-      const path = rootRef.current.querySelector('.services-path');
-      const len = path.getTotalLength();
-      path.style.strokeDasharray = String(len);
-      path.style.strokeDashoffset = String(len);
-      gsap.to(path, {
-        strokeDashoffset: 0,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.services-rows',
-          start: 'top 75%',
-          end: 'bottom 65%',
-          scrub: 0.7,
-        },
-      });
-
-      // Each service follows the one above it.
-      gsap.utils.toArray('.service-row').forEach((row, i) => {
-        gsap.from(row, {
-          y: 64,
-          opacity: 0,
-          duration: 0.9,
-          delay: (i % 2) * 0.08,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: row, start: 'top 88%' },
+      if (animate) {
+        // The winding path draws itself as the section passes by.
+        gsap.to(path, {
+          strokeDashoffset: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.services-rows',
+            start: 'top 75%',
+            end: 'bottom 65%',
+            scrub: 0.7,
+          },
         });
-      });
+
+        // Each service follows the one above it.
+        gsap.utils.toArray('.service-row').forEach((row, i) => {
+          gsap.from(row, {
+            y: 64,
+            opacity: 0,
+            duration: 0.9,
+            delay: (i % 2) * 0.08,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: row, start: 'top 88%' },
+          });
+        });
+      }
+
+      // Keep the curve glued to the rows when the layout changes.
+      let raf = 0;
+      onResize = () => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          layoutPath();
+          ScrollTrigger.refresh();
+        });
+      };
+      window.addEventListener('resize', onResize);
     }, rootRef);
-    return () => ctx.revert();
+    return () => {
+      if (onResize) window.removeEventListener('resize', onResize);
+      ctx.revert();
+    };
   }, []);
 
   return (
