@@ -187,6 +187,74 @@ export function MegaphoneArt({ className = '' }) {
   );
 }
 
+/** A hand-drawn pointing finger — aims the eye at what matters. */
+export function FingerArt({ className = '' }) {
+  return (
+    <svg
+      viewBox="0 0 170 150"
+      className={className}
+      fill="none"
+      stroke={INK}
+      strokeWidth="6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {/* Sleeve cuff */}
+      <path d="M18,62 L44,58 L48,112 L20,114 Z" fill={ORANGE} />
+      {/* Palm */}
+      <path
+        d="M46,62 C66,52 92,56 98,76 C104,96 94,116 72,120 C52,124 36,112 34,94 C32,78 38,68 46,62 Z"
+        fill={PEACH}
+      />
+      {/* Extended index finger — pointing right */}
+      <path
+        d="M96,68 C114,62 140,66 154,76 C158,82 156,90 148,92 C132,96 110,94 97,88 Z"
+        fill={PEACH}
+      />
+      {/* Curled fingers */}
+      <path d="M74,108 C86,112 96,110 102,102" strokeWidth="5" />
+      <path d="M66,116 C78,122 92,122 100,116" strokeWidth="5" />
+      {/* Thumb */}
+      <path d="M50,64 C40,50 48,38 62,42 C70,45 72,54 66,62" fill={PEACH} strokeWidth="5" />
+      {/* Motion ticks — the point, emphasized */}
+      <path d="M158,52 L166,44 M160,76 L170,76 M158,100 L166,108" strokeWidth="5" stroke={ORANGE} />
+    </svg>
+  );
+}
+
+/** A letter, gilded by hand — an illuminated initial as a maker's mark. */
+export function GildedLetterArt({ className = '' }) {
+  return (
+    <svg
+      viewBox="0 0 200 200"
+      className={className}
+      fill="none"
+      stroke={INK}
+      strokeWidth="6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {/* Outer + inner outlines of the ring */}
+      <circle cx="100" cy="100" r="70" strokeWidth="5" />
+      <circle cx="100" cy="100" r="52" strokeWidth="5" />
+      {/* The gilded band */}
+      <circle cx="100" cy="100" r="61" stroke={ORANGE} strokeWidth="17" />
+      {/* Hand-laid shine on the gold */}
+      <path d="M56,64 A61,61 0 0 1 92,40" stroke="#FFFFFF" strokeWidth="7" />
+      {/* Flourish leaves at the diagonals */}
+      <path d="M42,42 C54,40 62,48 60,60 C48,62 40,54 42,42 Z" fill={ORANGE} strokeWidth="5" />
+      <path d="M158,42 C160,54 152,62 140,60 C138,48 146,40 158,42 Z" fill={ORANGE} strokeWidth="5" />
+      <path d="M42,158 C40,146 48,138 60,140 C62,152 54,160 42,158 Z" fill={ORANGE} strokeWidth="5" />
+      <path d="M158,158 C146,160 138,152 140,140 C152,138 160,146 158,158 Z" fill={ORANGE} strokeWidth="5" />
+      {/* Center dot + orbit ticks */}
+      <circle cx="100" cy="100" r="9" fill={INK} stroke="none" />
+      <path d="M100,44 L100,34 M100,156 L100,166 M44,100 L34,100 M156,100 L166,100" strokeWidth="5" stroke={ORANGE} />
+    </svg>
+  );
+}
+
 /** Person holding a giant envelope — say hello, physically. */
 export function EnvelopePersonArt({ className = '' }) {
   return (

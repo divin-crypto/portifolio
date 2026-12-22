@@ -72,6 +72,19 @@ export default function About() {
         scrollTrigger: { trigger: '.services', start: 'top 88%' },
       });
 
+      // The waving figure drifts gently with the scroll.
+      gsap.utils.toArray('[data-float]').forEach((el, i) => {
+        gsap.fromTo(
+          el,
+          { y: 18 + i * 6 },
+          {
+            y: -18 - i * 6,
+            ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1.1 },
+          }
+        );
+      });
+
       // Sparkles drift with the scroll — no free-running loops.
       gsap.utils.toArray('.about-spark').forEach((f, i) => {
         gsap.fromTo(
@@ -178,6 +191,16 @@ export default function About() {
               Strategy, design and engineering under one roof — a small team
               allergic to generic.
             </p>
+
+            {/* Generated vector-style figure — the studio waving hello */}
+            <img
+              src="/images/ill-woman.png"
+              alt=""
+              data-float
+              loading="lazy"
+              decoding="async"
+              className="mt-10 hidden w-40 select-none md:block md:w-44"
+            />
           </aside>
         </div>
       </div>

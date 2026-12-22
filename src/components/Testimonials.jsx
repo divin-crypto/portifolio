@@ -35,6 +35,18 @@ export default function Testimonials() {
         ease: 'power3.out',
         scrollTrigger: { trigger: '.tst-note', start: 'top 90%' },
       });
+
+      gsap.utils.toArray('[data-float]').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { y: 20 },
+          {
+            y: -20,
+            ease: 'none',
+            scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1.2 },
+          }
+        );
+      });
     }, rootRef);
     return () => ctx.revert();
   }, []);
@@ -69,6 +81,18 @@ export default function Testimonials() {
             whenever you like.
           </p>
         </header>
+      </div>
+
+      {/* Generated vector-style high-five — praise, celebrated */}
+      <div className="relative z-10 mb-2 flex justify-end px-5 md:px-10">
+        <img
+          src="/images/ill-highfive.png"
+          alt=""
+          data-float
+          loading="lazy"
+          decoding="async"
+          className="w-40 select-none md:w-56"
+        />
       </div>
 
       {/* Auto-running quote cards */}
