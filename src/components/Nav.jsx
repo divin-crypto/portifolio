@@ -93,7 +93,7 @@ export default function Nav() {
 
   const go = (e, href) => {
     e.preventDefault();
-    const current = window.location.hash.replace(/^#/, '') || '/';
+    const current = location.pathname;
     const run = () => {
       if (current === href) scrollToTop();
       else navigate(href);

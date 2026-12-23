@@ -1,4 +1,4 @@
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { contact, nav, marquee, brand } from '../data/site';
 import { scrollToTop } from '../lib/smooth';
 import { SectionArc } from './Paint';
@@ -22,12 +22,12 @@ function MarqueeHalf() {
 
 export default function Footer() {
   const location = useLocation();
+  const navigate = useNavigate();
 
   const go = (e, href) => {
     e.preventDefault();
-    const current = window.location.hash.replace(/^#/, '') || '/';
-    if (current === href) scrollToTop();
-    else window.location.hash = `#${href}`; // handled by router via hash change
+    if (location.pathname === href) scrollToTop();
+    else navigate(href);
   };
 
   return (
