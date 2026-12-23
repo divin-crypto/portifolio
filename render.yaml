@@ -1,0 +1,14 @@
+# Render Blueprint — static site with SPA fallback so clean URLs
+# (/work, /contact) survive refreshes and direct visits.
+# If the live service isn't Blueprint-linked yet, add the same rule in the
+# Render Dashboard → Redirects/Rewrites: Source /* → Destination /index.html → Action Rewrite.
+services:
+  - type: web
+    name: portifolio
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

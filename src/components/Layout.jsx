@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { gsap, ScrollTrigger, reducedMotion } from '../lib/motion';
 import { getLenis, initSmoothScroll, stopScroll, startScroll } from '../lib/smooth';
 import Preloader from './Preloader';
@@ -23,6 +23,12 @@ export default function Layout() {
 
   // Boot smooth scrolling once (module-level guard inside).
   useEffect(() => initSmoothScroll(), []);
+
+  // Old hash links shared before clean URLs (e.g. "/#/work") → real paths.
+  useEffect(() => {
+    const m = window.location.hash.match(/^#\/(.*)$/);
+    if (m) navigate(`/${m[1]}`, { replace: true });
+  }, [navigate]);
 
   // Recalculate scroll positions once the intro settles and fonts load.
   useEffect(() => {
