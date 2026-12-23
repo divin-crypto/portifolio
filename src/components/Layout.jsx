@@ -14,6 +14,7 @@ import Contact from '../pages/Contact';
 
 export default function Layout() {
   const location = useLocation();
+  const navigate = useNavigate();
   const [introDone, setIntroDone] = useState(false);
   const [display, setDisplay] = useState(location);
   const overlayRef = useRef(null);
