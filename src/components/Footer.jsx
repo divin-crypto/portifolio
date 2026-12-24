@@ -32,8 +32,8 @@ export default function Footer() {
 
   return (
     <footer data-nav-theme="light" className="relative overflow-hidden bg-brand-ink text-white">
-      {/* Orange dome drip from the section above into the footer */}
-      <SectionArc prev="#FF6B00" next="#1F1510" className="h-16 md:h-24" />
+      {/* Seamless drip: the section above (lets-talk) is ink, so the arc stays ink */}
+      <SectionArc prev="#1F1510" next="#1F1510" className="h-16 md:h-24" />
 
       <div className="relative z-10 pt-28 md:pt-32">
         {/* Marquee */}

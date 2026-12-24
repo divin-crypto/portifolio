@@ -59,13 +59,20 @@ export default function Layout() {
     busy.current = true;
     stopScroll();
     const overlay = overlayRef.current;
-    const tl = gsap.timeline({ onComplete: () => (busy.current = false) });
+    const tl = gsap.timeline({
+      onComplete: () => {
+        busy.current = false;
+        // Hide at rest — the dome must not poke into the viewport between transitions.
+        gsap.set(overlay, { visibility: 'hidden' });
+      },
+    });
 
-    tl.fromTo(
-      overlay,
-      { yPercent: 100 },
-      { yPercent: 0, duration: 0.5, ease: 'power4.inOut' }
-    )
+    tl.set(overlay, { visibility: 'visible' })
+      .fromTo(
+        overlay,
+        { yPercent: 100 },
+        { yPercent: 0, duration: 0.5, ease: 'power4.inOut' }
+      )
       .add(() => {
         setDisplay(location);
         window.scrollTo(0, 0);
@@ -112,7 +119,7 @@ export default function Layout() {
         ref={overlayRef}
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-[120]"
-        style={{ transform: 'translateY(100%)' }}
+        style={{ transform: 'translateY(100%)', visibility: 'hidden' }}
       >
         <div className="absolute inset-x-0 top-0 translate-y-[-98%]">
           <svg
