@@ -72,7 +72,7 @@ export default function Team() {
       id="team"
       data-nav-theme="light"
       ref={rootRef}
-      className="relative bg-brand-espresso pb-24 pt-28 text-white md:pb-36 md:pt-44"
+      className="relative bg-brand-ink pb-24 pt-28 text-white md:pb-36 md:pt-44"
     >
       {/* Dome: the cream page above curves smoothly into the dark team section */}
       <SectionArc
