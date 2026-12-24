@@ -17,9 +17,10 @@ export default {
       fontFamily: {
         // Closest free matches for two26's type system:
         // PP Neue Montreal → Inter, MD Nichrome (display) → Space Grotesk.
-        display: ['"Space Grotesk"', 'Helvetica Neue', 'Arial', 'sans-serif'],
-        body: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
-        sans: ['Inter', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        // Bundled via @fontsource — family names are the Variable builds.
+        display: ['"Space Grotesk Variable"', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        body: ['"Inter Variable"', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        sans: ['"Inter Variable"', 'Helvetica Neue', 'Arial', 'sans-serif'],
         editorial: ['"Instrument Serif"', 'Georgia', 'serif'],
       },
       screens: {
